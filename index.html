@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cyberpunk Ninja Jump 🥷</title>
+
+  <!-- Import Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Orbitron:wght@500;700;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="stayle.css">
+</head>
+
+<body>
+
+  <h1 class="game-title">Cyberpunk Ninja</h1>
+  <div class="game-subtitle">Run &amp; Jump</div>
+
+  <div id="game-container">
+    <div id="game-stage">
+
+      <!-- Scrolling background layers -->
+      <div id="skyline-bg"></div>
+      <div class="skyline-silhouette" id="bg-skyline-far"></div>
+      <div class="skyline-foreground" id="bg-skyline-near"></div>
+
+      <!-- Ground line -->
+      <div class="floor-line"></div>
+
+      <!-- Player Ninja -->
+      <div id="ninja" class="ninja-run"></div>
+
+      <!-- transparent canvas for particles/effects -->
+      <canvas id="effects-canvas"></canvas>
+
+      <div id="start-screen" class="screen-overlay active">
+        <h2 class="screen-title start-title">Start Game</h2>
+        <p class="screen-info">
+          Lompati shuriken tanah, lewati shuriken melayang di bawahnya. <br>
+          Gunakan <strong>SPACEBAR</strong>, <strong>PANAH ATAS</strong>, atau <strong>TAP/KLIK LAYAR</strong> untuk
+          melompat.
+        </p>
+        <button class="btn btn-secondary" id="btn-start">MULAI BERMAIN</button>
+      </div>
+
+      <!-- Game Over Overlay Screen -->
+      <div id="game-over-screen" class="screen-overlay">
+        <h2 class="screen-title game-over-title">Game Over</h2>
+        <div class="score-summary">
+          <div>Skor Anda: <span id="final-score">0</span></div>
+          <div style="font-size: 0.9rem; margin-top: 5px; color: #a0aec0;" id="high-score-banner">
+            Skor Tertinggi: <span id="overlay-highscore" style="color: #ffcc00;">0</span>
+          </div>
+        </div>
+        <div style="display: flex;">
+          <button class="btn btn-primary" id="btn-restart">RESTART</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Live Score Panel -->
+    <div id="score-bar">
+      <div class="score-display">
+        <span class="label">Skor</span>
+        <span class="val" id="live-score">0</span>
+      </div>
+      <div class="score-display highscore-display">
+        <span class="label">Terbaik</span>
+        <span class="val" id="live-highscore">0</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls-tip">Gunakan Spacebar / Klik untuk melompat</div>
+  <script src="control_game.js"></script>
+</body>
+
+</html>
